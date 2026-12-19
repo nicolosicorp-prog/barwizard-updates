@@ -1,10 +1,20 @@
 # Publishing a release lets users have it: this adds its entry to appcast.xml, which BarWizard reads.
-# Turning it back into a draft, or deleting it, takes the entry out again.
+# Deleting it takes the entry out again. Turning a release back into a draft sends GitHub no event,
+# so release.sh --withdraw runs this by hand (workflow_dispatch) with action "unpublished".
 name: Appcast
 
 on:
   release:
     types: [published, unpublished, deleted]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, such as v0.2.0
+        required: true
+      action:
+        description: published (add it) or unpublished (take it out)
+        required: true
+        default: unpublished
 
 permissions:
   contents: write
@@ -25,14 +35,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.event.release.tag_name }}
-          ACTION: ${{ github.event.action }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          ACTION: ${{ github.event.release && github.event.action || inputs.action }}
           PRERELEASE: ${{ github.event.release.prerelease }}
         run: python3 .github/appcast.py
       - name: Commit
         env:
-          TAG: ${{ github.event.release.tag_name }}
-          ACTION: ${{ github.event.action }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          ACTION: ${{ github.event.release && github.event.action || inputs.action }}
         run: |
           git diff --quiet && { echo "appcast.xml unchanged"; exit 0; }
           git config user.name "github-actions[bot]"
