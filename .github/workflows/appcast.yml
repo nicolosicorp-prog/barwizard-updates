@@ -1,0 +1,38 @@
+# Publishing a release lets users have it: this adds its entry to appcast.xml, which BarWizard reads.
+# Turning it back into a draft, or deleting it, takes the entry out again.
+name: Appcast
+
+on:
+  release:
+    types: [published, unpublished, deleted]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: appcast
+  cancel-in-progress: false
+
+jobs:
+  appcast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update appcast.xml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+          ACTION: ${{ github.event.action }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: python3 .github/appcast.py
+      - name: Commit
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          git diff --quiet && { echo "appcast.xml unchanged"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Appcast: $TAG $ACTION"
+          git push

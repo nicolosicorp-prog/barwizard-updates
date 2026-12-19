@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+    <channel>
+        <title>BarWizard</title>
+        <description>BarWizard updates. Entries are added and removed by the Appcast workflow; don't edit them by hand.</description>
+        <language>en</language>
+        <!-- items -->
+    </channel>
+</rss>
