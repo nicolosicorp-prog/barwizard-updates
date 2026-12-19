@@ -5,5 +5,16 @@
         <description>BarWizard updates. Entries are added and removed by the Appcast workflow; don't edit them by hand.</description>
         <language>en</language>
         <!-- items -->
+        <!-- v0.1.1 -->
+        <item>
+            <title>BarWizard 0.1.1</title>
+            <pubDate>Sat, 19 Dec 2026 13:29:51 GMT</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul><li>Test release: checks the update pipeline end to end.</li></ul>]]></description>
+            <enclosure url="https://github.com/nicolosicorp-prog/barwizard-updates/releases/download/v0.1.1/BarWizard-0.1.1.zip" sparkle:edSignature="gAOUqj4McGUMos/jYAEGfYNwnRDP59lHoQnISEtvDO3vp1MRmr6ST1ElyltCdkbakhg3Ml5pH1LSYXYiNXEGAQ==" length="2294033" type="application/octet-stream"/>
+        </item>
+        <!-- /v0.1.1 -->
     </channel>
 </rss>
