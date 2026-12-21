@@ -5,6 +5,17 @@
         <description>BarWizard updates. Entries are added and removed by the Appcast workflow; don't edit them by hand.</description>
         <language>en</language>
         <!-- items -->
+        <!-- v0.1.3 -->
+        <item>
+            <title>BarWizard 0.1.3</title>
+            <pubDate>Mon, 21 Dec 2026 06:14:40 GMT</pubDate>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>0.1.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul><li>When BarWizard is opened from outside the Applications folder (for example straight from Downloads), it now offers to move itself there and open again, so it can hide icons on every display.</li><li>Moving to Applications now works for downloaded copies and replaces an older copy cleanly.</li></ul>]]></description>
+            <enclosure url="https://github.com/nicolosicorp-prog/barwizard-updates/releases/download/v0.1.3/BarWizard-0.1.3.zip" sparkle:edSignature="EiP0p7xmEkQygueZtgRzR6YlZvayN2myNswJmUlQK8IpSlKgY3W3Q7FyC6aHvNTzIHBOS2kecfJ2U4eSVNg7Dg==" length="2312236" type="application/octet-stream"/>
+        </item>
+        <!-- /v0.1.3 -->
         <!-- v0.1.2 -->
         <item>
             <title>BarWizard 0.1.2</title>
