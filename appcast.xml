@@ -5,6 +5,17 @@
         <description>BarWizard updates. Entries are added and removed by the Appcast workflow; don't edit them by hand.</description>
         <language>en</language>
         <!-- items -->
+        <!-- v0.1.2 -->
+        <item>
+            <title>BarWizard 0.1.2</title>
+            <pubDate>Mon, 21 Dec 2026 06:06:00 GMT</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul><li>Icons that an app adds while it&#x27;s running, not only when it starts, now reach the Box instead of getting lost until BarWizard restarts.</li><li>A second icon from an app that already has one is now found too (needs the still menu bar switch in Settings › Advanced).</li><li>Fixed a crash when the display went to sleep and locked the screen.</li></ul>]]></description>
+            <enclosure url="https://github.com/nicolosicorp-prog/barwizard-updates/releases/download/v0.1.2/BarWizard-0.1.2.zip" sparkle:edSignature="Ud6nYJRVlrheUSxA65uoG+ZrUOvsVgP17/StU5kjtxKmX62HR5tmnczBjg0l5iAKWTSCCrA9UKlHR81EBavbCg==" length="2308809" type="application/octet-stream"/>
+        </item>
+        <!-- /v0.1.2 -->
         <!-- v0.1.1 -->
         <item>
             <title>BarWizard 0.1.1</title>
